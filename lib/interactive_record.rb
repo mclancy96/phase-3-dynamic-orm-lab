@@ -21,4 +21,12 @@ class InteractiveRecord
 
     DB[:conn].execute(sql).map { |row| row['name'] }
   end
+
+  def table_name_for_insert
+    self.class.table_name
+  end
+
+  def col_names_for_insert
+    self.class.column_names.reject { |col_name| col_name == 'id' }.join(', ')
+  end
 end
