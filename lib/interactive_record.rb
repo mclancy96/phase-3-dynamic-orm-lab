@@ -34,7 +34,19 @@ class InteractiveRecord
     column_name_array.map { |col_name| "'#{send(col_name)}'" }.join(', ')
   end
 
+  def save
+    insert
+  end
+
   private
+
+  def insert
+    sql = <<-SQL
+      INSERT INTO #{table_name_for_insert} (#{col_names_for_insert}) VALUES (#{values_for_insert})
+    SQL
+    DB[:conn].execute(sql)
+    self.id = DB[:conn].last_insert_row_id
+  end
 
   def column_name_array
     self.class.column_names.reject { |col_name| col_name == 'id' }
